@@ -35,7 +35,7 @@ This solves context rot. In a long-running session, Claude's context fills up af
 ```bash
 # Prerequisites: Java 25, Maven wrapper included
 ./mvnw compile -q
-./mvnw exec:java -Dexec.mainClass=dev.danvega.Application -q
+./mvnw exec:java -Dexec.mainClass=org.kgromov.Application -q
 
 # Run tests
 ./mvnw test -q
@@ -57,7 +57,7 @@ Interactive console menu with 6 options:
 ## Project Structure
 
 ```
-src/main/java/dev/danvega/
+src/main/java/org/kgromov/
 ├── Application.java      # CLI entry point, menu loop, I/O
 ├── VendingMachine.java   # Core logic: balance, inventory, purchasing
 ├── Product.java          # Enum: name + price
@@ -65,7 +65,7 @@ src/main/java/dev/danvega/
 ├── PurchaseResult.java   # Sealed interface: Success | InsufficientFunds | OutOfStock
 └── MenuOption.java       # Menu enum with fromNumber() lookup
 
-src/test/java/dev/danvega/
+src/test/java/org/kgromov/
 ├── VendingMachineTest.java  # 21 tests: purchases, balance, edge cases
 ├── SlotTest.java            # 4 tests: decrement boundaries, negative qty
 └── MenuOptionTest.java      # 2 tests: lookup valid/invalid

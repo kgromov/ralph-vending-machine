@@ -18,7 +18,7 @@ No Maven wrapper (`mvnw`) is included yet — it will need to be generated befor
 
 ## Architecture
 
-This is a skeleton project under `dev.danvega` group. Source code goes in `src/main/java/`, tests in `src/test/java/`. No dependencies or test framework are declared in `pom.xml` yet.
+This is a skeleton project under `org.kgromov` group. Source code goes in `src/main/java/`, tests in `src/test/java/`. No dependencies or test framework are declared in `pom.xml` yet.
 
 ## Automated Development Workflow
 
