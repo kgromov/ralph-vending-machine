@@ -12,7 +12,7 @@ for ((i=1; i<=$1; i++)); do
   echo "Iteration $i of $1"
   echo "****************************************"
 
-  result=$(claude --dangerously-skip-permissions -p "@CLAUDE.md @PRD.md @progress.txt \
+  result=$(gemini --model gemini-2.5-flash --yolo -p "@GEMINI.md @PRD.md @progress.txt \
 1. Read progress.txt to see what has been completed. \
 2. Find the highest-priority incomplete task from PRD.md. \
 3. Implement that single task. \

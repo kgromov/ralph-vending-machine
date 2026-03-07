@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-claude --permission-mode acceptEdits -p "@CLAUDE.md @PRD.md @progress.txt \
+gemini --permission-mode acceptEdits -p "@GEMINI.md @PRD.md @progress.txt \
 1. Find the highest-priority incomplete task and work only on that task. \
    Use your judgment on priority - not necessarily the first in the list. \
 2. Implement the task and write tests if the code has logic. \

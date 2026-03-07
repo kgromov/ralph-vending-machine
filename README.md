@@ -1,21 +1,21 @@
 # Vending Machine
 
-A Java console application built entirely by Claude Code using the **Ralph Loop** — an iterative, autonomous development 
+A Java console application built entirely by Gemini CLI using the **Ralph Loop** — an iterative, autonomous development 
 workflow where each task is executed in a fresh context window.
 
 This project is a working demo of the pattern. The vending machine itself is straightforward; the interesting part is *how* it was built.
 
 ## The Ralph Loop
 
-Ralph is a bash-driven workflow that breaks a PRD into single-task iterations, each executed by Claude Code with a clean context. State persists in files (`progress.txt`, `PRD.md`) and git — not in Claude's memory.
+Ralph is a bash-driven workflow that breaks a PRD into single-task iterations, each executed by Gemini Code with a clean context. State persists in files (`progress.txt`, `PRD.md`) and git — not in Gemini's memory.
 
 ```
-Iteration 1: Fresh Claude → reads PRD + progress → implements task → commits → exits
-Iteration 2: Fresh Claude → reads PRD + progress → sees what's done → next task → exits
-Iteration 3: Fresh Claude → ...
+Iteration 1: Fresh Gemini → reads PRD + progress → implements task → commits → exits
+Iteration 2: Fresh Gemini → reads PRD + progress → sees what's done → next task → exits
+Iteration 3: Fresh Gemini → ...
 ```
 
-This solves context rot. In a long-running session, Claude's context fills up after 30-50 minutes of accumulated file reads, edits, and tool calls. Decisions get forgotten, mistakes compound. Ralph sidesteps this entirely — every iteration starts clean, with only the PRD and a short progress log as input.
+This solves context rot. In a long-running session, Gemini's context fills up after 30-50 minutes of accumulated file reads, edits, and tool calls. Decisions get forgotten, mistakes compound. Ralph sidesteps this entirely — every iteration starts clean, with only the PRD and a short progress log as input.
 
 ### When to use what
 
@@ -80,7 +80,7 @@ progress.txt      # Iteration-by-iteration log
 
 1. Write a `PRD.md` with a checkbox task list
 2. Create an empty `progress.txt`
-3. Add a `CLAUDE.md` with build commands and project conventions
+3. Add a `GEMINI.md` with build commands and project conventions
 4. Run `./ralph.sh 20` and walk away
 
 The loop will work through tasks one at a time, committing after each, and stop when the PRD is complete or iterations are exhausted.
