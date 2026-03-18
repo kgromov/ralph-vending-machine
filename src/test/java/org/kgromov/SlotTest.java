@@ -19,19 +19,25 @@ class SlotTest {
     }
 
     @Test
-    @DisplayName("isInStock returns false when quantity is zero or negative")
-    void isInStock_withZeroOrNegativeQuantity_returnsFalse() {
+    @DisplayName("isInStock returns false when quantity is zero")
+    void isInStock_withZeroQuantity_returnsFalse() {
         // Given
         var slotWithZero = new Slot(Product.COLA, 0);
-        var slotWithNegative = new Slot(Product.COLA, -1);
 
         // When
         boolean zeroResult = slotWithZero.isInStock();
-        boolean negativeResult = slotWithNegative.isInStock();
 
         // Then
         assertThat(zeroResult).isFalse();
-        assertThat(negativeResult).isFalse();
+    }
+
+    @Test
+    @DisplayName("constructor throws IllegalArgumentException for negative quantity")
+    void constructor_negativeQuantity_throwsException() {
+        // When/Then
+        assertThatThrownBy(() -> new Slot(Product.COLA, -1))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("Quantity must be non-negative");
     }
 
     @Test
